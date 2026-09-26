@@ -6,7 +6,7 @@ Earthdata Download will send a `GET` request to the provided URL.
 
 If authorization is needed by your API you can provide the `token` query paremeter. The value of that parameter will be added to the `Authorization` header for the request(s).
 
-The first request Earthdata Download sends will append `&pageNum=1` to the `getLinks` URL. If your response includes a `cursor` value, subsequent requests will append `&cursor=<cursor value>` instead of an incrementing `pageNum`.
+The first request Earthdata Download sends sets the `pageNum=1` query parameter on the `getLinks` URL. If your response includes a nonempty `cursor` value, the next request sets `cursor` instead of an incrementing `pageNum`. Return the cursor as its original string, without URL encoding; Earthdata Download encodes it when constructing the request. URLs with or without existing query parameters are supported. Existing `pageNum` and `cursor` parameters are replaced for each request; other query parameters are retained.
 
 After the first page of links is received Earthdata Download will start the download. This will prompt the user to choose a download location, or start downloading if they have a default download location set.
 

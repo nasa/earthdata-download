@@ -75,14 +75,14 @@ const fetchLinks = async ({
     // https://eslint.org/docs/latest/rules/no-await-in-loop#when-not-to-use-it
     /* eslint-disable no-await-in-loop */
     while (!finished) {
-      let updatedUrl = getLinksUrl
-
-      // If a cursor exists, add it to the URL
+      const updatedUrl = new URL(getLinksUrl)
+      // Pagination belongs in the query, and cursor values must be encoded as data.
+      updatedUrl.searchParams.delete('cursor')
+      updatedUrl.searchParams.delete('pageNum')
       if (cursor) {
-        updatedUrl += `&cursor=${cursor}`
+        updatedUrl.searchParams.set('cursor', cursor)
       } else {
-        // Add the current pageNum to the URL
-        updatedUrl += `&pageNum=${pageNum}`
+        updatedUrl.searchParams.set('pageNum', String(pageNum))
       }
 
       const headers = {}
@@ -92,7 +92,7 @@ const fetchLinks = async ({
         headers.Authorization = getLinksToken
       }
 
-      response = await net.fetch(updatedUrl, {
+      response = await net.fetch(updatedUrl.toString(), {
         headers,
         method: 'GET'
       })
